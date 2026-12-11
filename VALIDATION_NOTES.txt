@@ -1,0 +1,58 @@
+DATA ANALYST CAREER INTELLIGENCE — VALIDATION NOTES
+
+Scope
+This package preserves the original 11 numbered SQL analyses, the two
+additional market checks, the approved plain-English README and the five
+restyled charts from the uploaded archive. No raw data is included.
+
+Recorded results and duplicate checks
+The author confirmed key market, salary coverage and skill-demand results
+in the original PostgreSQL database. The duplicate-check screenshots show:
+
+Skill       Joined records   Distinct job postings
+SAS                 28,068                  14,034
+MongoDB              2,110                   1,055
+Firebase               826                     413
+Ruby                   608                     304
+
+The prior Codex report identified two skill IDs per affected skill name.
+The screenshots confirm the counts but do not by themselves establish
+the exact duplication pattern. Analysis 3.1 counts distinct posting IDs.
+Analyses 3.2–3.4 deduplicate the job ID/skill name/salary combinations
+before aggregating, so duplicate associations cannot distort averages.
+No source database tables were changed.
+
+Salary comparison
+Analysis 3.4 follows the original exercise: the difference is calculated
+from the two whole-dollar rounded averages. This keeps the displayed
+differences consistent with the recorded results. The charts use the
+recorded outputs; the first chart intentionally shows the leading five
+skills, while SQL Analysis 3.1 returns the full Top 10. SAS is therefore
+not plotted in the chart, but its corrected count is documented.
+
+Checks performed during this package revision
+- Compared the SQL and README with the conversation and uploaded archive.
+- Inspected all five PNG charts and retained their original bytes.
+- Checked arithmetic for remote shares, salary coverage, IQR and salary
+  differences against recorded outputs.
+- Tested the four skills statements on a synthetic SQLite fixture with
+  uneven duplicate associations, missing salaries and another job title;
+  all matched independent calculations from unique posting IDs.
+- Ran the five market statements and first two salary statements on the
+  same synthetic fixture as a limited logic check.
+- Checked README links and ZIP integrity.
+
+Limitations and remaining checks
+All 13 final queries ran on a temporary PostgreSQL 18 instance with
+synthetic data. A repeated SAS association produced 101 distinct postings,
+100 reported salaries and the expected mean of 200. The original
+sql_course database required authentication, so the final scripts could
+not be rerun against the original data during this check.
+
+The original dataset's precise reuse terms and salary currency
+standardization have not been independently confirmed here. The README
+credits Luke Barousse and links to the source repository. Raw CSVs and
+import scripts are not distributed. Salary figures follow the source
+project's USD presentation; no currency conversion has been performed.
+
+Nothing has been published to GitHub.
